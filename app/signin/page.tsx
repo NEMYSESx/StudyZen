@@ -90,7 +90,7 @@ export default function SignInPage() {
               </Button>
               
               <div className="text-center">
-                <span className="text-sm text-muted-foreground">Don't have an account? </span>
+                <span className="text-sm text-muted-foreground">Don&apos;t have an account? </span>
                 <Link href="/signup" className="text-sm text-primary hover:underline">
                   Sign up
                 </Link>
