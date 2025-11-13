@@ -27,9 +27,13 @@ export default function SignInPage() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2, type: "spring" }}
-              className="w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-2xl mx-auto mb-4 flex items-center justify-center"
+              className="w-16 h-16 rounded-2xl mx-auto mb-4 overflow-hidden"
             >
-              <span className="text-2xl font-bold text-white">S</span>
+              <img 
+                src="/studyzen-icon.jpg" 
+                alt="StudyZen Icon" 
+                className="w-full h-full object-cover"
+              />
             </motion.div>
             <CardTitle className="text-2xl font-bold">Welcome Back</CardTitle>
             <CardDescription>

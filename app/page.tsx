@@ -1,10 +1,10 @@
-import { HeroSection } from "@/components/hero-section"
-import { FeaturesSection } from "@/components/features-section"
-import { TestimonialsSection } from "@/components/testimonials-section"
-import { CTASection } from "@/components/cta-section"
-import { Footer } from "@/components/footer"
-import { Navigation } from "@/components/navigation"
-import { FloatingParticles } from "@/components/floating-particles"
+import { HeroSection } from "@/components/sections/hero-section"
+import { FeaturesSection } from "@/components/sections/features-section"
+import { TestimonialsSection } from "@/components/sections/testimonials-section"
+import { CTASection } from "@/components/sections/cta-section"
+import { Footer } from "@/components/layout/footer"
+import { Navigation } from "@/components/layout/navigation"
+import { FloatingParticles } from "@/components/common/floating-particles"
 
 export default function HomePage() {
   return (

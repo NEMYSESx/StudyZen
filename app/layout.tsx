@@ -1,6 +1,7 @@
 import './global.css';
 import type { ReactNode } from 'react';
 import { Inter, Poppins } from 'next/font/google';
+import { AppProviders } from '@/components/providers/app-providers';
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -29,7 +30,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <AppProviders>
+          {children}
+        </AppProviders>
+      </body>
     </html>
   );
 }
