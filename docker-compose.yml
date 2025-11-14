@@ -1,0 +1,24 @@
+services:
+  tika:
+    # Using custom Dockerfile (official image tags may not be available)
+    # The Dockerfile downloads and runs tika-server JAR correctly
+    build:
+      context: .
+      dockerfile: Dockerfile.tika
+    container_name: tika-server
+    ports:
+      - "9998:9998"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9998/tika"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+    networks:
+      - notes-app-network
+
+networks:
+  notes-app-network:
+    driver: bridge
+

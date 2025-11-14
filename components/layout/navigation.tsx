@@ -43,7 +43,7 @@ export function Navigation() {
             <Link href="/test-db" className="text-muted-foreground hover:text-foreground transition-colors text-lg">
               Test DB
             </Link>
-            <Link href="/signin">
+            <Link href="/auth/signin">
               <Button 
                 variant="outline" 
                 size="default"
@@ -92,7 +92,7 @@ export function Navigation() {
                 Test DB
               </Link>
               <div className="flex flex-col space-y-3 pt-4">
-                <Link href="/signin">
+                <Link href="/auth/signin">
                   <Button 
                     variant="outline" 
                     size="default"

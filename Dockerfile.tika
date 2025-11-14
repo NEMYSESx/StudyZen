@@ -1,0 +1,39 @@
+# Apache Tika Server Dockerfile
+FROM eclipse-temurin:17-jre-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install curl and wget for health checks and downloads
+RUN apk add --no-cache curl wget
+
+# Download Tika Server JAR
+# For Tika 2.0+, use tika-server-standard JAR
+# For Tika 1.x, use tika-server JAR
+ARG TIKA_VERSION=3.2.3
+RUN echo "Downloading Tika Server JAR (version ${TIKA_VERSION})..." && \
+    wget -O tika-server.jar https://repo1.maven.org/maven2/org/apache/tika/tika-server-standard/${TIKA_VERSION}/tika-server-standard-${TIKA_VERSION}.jar 2>&1 | tee /tmp/wget.log || \
+    (echo "First URL failed, trying alternative..." && \
+     wget -O tika-server.jar https://repo1.maven.org/maven2/org/apache/tika/tika-server/${TIKA_VERSION}/tika-server-${TIKA_VERSION}.jar 2>&1 | tee -a /tmp/wget.log || \
+     (echo "Maven repos failed, trying Apache archive..." && \
+      wget -O tika-server.jar https://archive.apache.org/dist/tika/tika-server-standard-${TIKA_VERSION}.jar 2>&1 | tee -a /tmp/wget.log)) && \
+    if [ ! -f tika-server.jar ] || [ ! -s tika-server.jar ]; then \
+        echo "ERROR: Failed to download Tika Server JAR"; \
+        cat /tmp/wget.log; \
+        exit 1; \
+    fi && \
+    ls -lh tika-server.jar && \
+    echo "Tika Server JAR downloaded successfully"
+
+# Expose Tika server port
+EXPOSE 9998
+
+# Health check
+HEALTHCHECK --interval=10s --timeout=3s --start-period=30s --retries=3 \
+  CMD curl -f http://localhost:9998/tika || exit 1
+
+# Run Tika server
+# Bind to 0.0.0.0 to allow connections from outside the container
+# For Tika 2.0+, use --host and --port arguments
+CMD ["java", "-jar", "tika-server.jar", "--host", "0.0.0.0", "--port", "9998"]
+

@@ -18,6 +18,7 @@
   "dependencies": {
     "@auth/core": "^0.40.0",
     "@auth/drizzle-adapter": "^1.11.1",
+    "@google/generative-ai": "^0.24.1",
     "@radix-ui/react-slot": "^1.2.3",
     "@types/bcryptjs": "^2.4.6",
     "@types/pg": "^8.15.6",
@@ -30,6 +31,9 @@
     "lucide-react": "^0.544.0",
     "next": "14.1.0",
     "next-auth": "^5.0.0-beta.29",
+    "pdf-parse": "^2.2.2",
+    "pdf2json": "^3.1.4",
+    "pdfjs-dist": "^2.16.105",
     "pg": "^8.16.3",
     "postgres": "^3.4.7",
     "react": "18.2.0",

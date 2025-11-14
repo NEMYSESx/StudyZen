@@ -175,7 +175,7 @@ export default function DemoPage() {
                 Start Free Trial
               </Button>
             </Link>
-            <Link href="/signin">
+            <Link href="/auth/signin">
               <Button variant="outline" size="lg" className="w-full sm:w-auto">
                 Sign In
               </Button>

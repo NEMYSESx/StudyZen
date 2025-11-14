@@ -1,0 +1,24 @@
+# Alternative: Use official Apache Tika Docker image
+# This is simpler and maintained by Apache
+# To use this instead, rename this file to docker-compose.yml
+
+services:
+  tika:
+    image: apache/tika:3.2.3
+    container_name: tika-server
+    ports:
+      - "9998:9998"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9998/tika"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+    networks:
+      - notes-app-network
+
+networks:
+  notes-app-network:
+    driver: bridge
+

@@ -14,12 +14,14 @@ import {
   Star,
   Plus,
   Search,
-  Filter
+  Filter,
 } from "lucide-react"
 import { useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 export default function DashboardPage() {
+  const router = useRouter()
   const [searchQuery, setSearchQuery] = useState("")
 
   const recentQuizzes = [
@@ -28,11 +30,43 @@ export default function DashboardPage() {
     { id: 3, title: "Math Algebra", score: 78, date: "2 days ago", questions: 25 },
   ]
 
-  const studyMaterials = [
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+  const [studyMaterials, setStudyMaterials] = useState([
     { id: 1, title: "Biology Notes", type: "PDF", uploaded: "3 days ago", size: "2.4 MB" },
     { id: 2, title: "Chemistry Lab Report", type: "DOCX", uploaded: "1 week ago", size: "1.8 MB" },
     { id: 3, title: "Math Formulas", type: "TXT", uploaded: "2 weeks ago", size: "0.5 MB" },
-  ]
+  ]);
+
+  async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    setUploadError("");
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      if (data.success && data.quiz) {
+        // Save quiz to localStorage and redirect to quiz page
+        localStorage.setItem('currentQuiz', JSON.stringify(data.quiz));
+        setStudyMaterials((prev) => [
+          { id: Date.now(), title: file.name, type: file.type.split('/').pop()?.toUpperCase() || 'PDF', uploaded: 'just now', size: `${(file.size/1024/1024).toFixed(1)} MB` },
+          ...prev
+        ]);
+        router.push('/quiz');
+      } else {
+        setUploadError('Failed to process file.');
+      }
+    } catch (err) {
+      setUploadError('Error uploading file.');
+    }
+    setUploading(false);
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-accent/5 p-4">
@@ -155,14 +189,12 @@ export default function DashboardPage() {
               <CardContent>
                 <div className="space-y-4">
                   {/* Upload Area */}
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    className="border-2 border-dashed border-primary/30 rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer"
-                  >
-                    <Upload className="w-12 h-12 text-primary mx-auto mb-4" />
-                    <p className="text-muted-foreground mb-2">Drop files here or click to upload</p>
-                    <p className="text-xs text-muted-foreground">PDF, DOCX, TXT files supported</p>
-                  </motion.div>
+                  <div className="border-2 border-dashed border-primary/30 rounded-lg p-8 text-center hover:border-primary/50 transition-colors">
+  <Upload className="w-12 h-12 text-primary mx-auto mb-4" />
+  <input type="file" accept=".pdf,.docx,.txt" onChange={handleFileUpload} disabled={uploading} className="mb-2" />
+  {uploading && <p className="text-sm text-muted-foreground">Uploading...</p>}
+  {uploadError && <p className="text-sm text-red-500">{uploadError}</p>}
+</div>
 
                   {/* Materials List */}
                   <div className="space-y-3">

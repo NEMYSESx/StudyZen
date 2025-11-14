@@ -38,6 +38,9 @@ export const config = {
   services: {
     googleAnalytics: process.env.NEXT_PUBLIC_GA_ID,
     sentry: process.env.NEXT_PUBLIC_SENTRY_DSN,
+    tika: {
+      url: process.env.TIKA_SERVER_URL || 'http://localhost:9998',
+    },
   },
 
   // Development configuration

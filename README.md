@@ -35,10 +35,22 @@ A production-grade Next.js app starter for generative AI applications, inspired 
 ```
 
 ## Getting Started
+
+### Prerequisites
+- Node.js 18+ and npm
+- Docker Desktop (for Tika server)
+
+### Setup Steps
 1. Clone the repo
 2. Copy `.env.example` to `.env` and fill in secrets
 3. Install dependencies: `npm install`
-4. Run the dev server: `npm run dev`
+4. Start everything (Tika + Next.js): `start-all.bat`
+   - Or start manually:
+     - Start Tika: `docker-compose up -d tika`
+     - Start Next.js: `npm run dev`
+
+### Docker Setup
+This project uses Docker to run the Apache Tika server. See [DOCKER_SETUP.md](./DOCKER_SETUP.md) for detailed Docker documentation.
 
 ## Best Practices
 - Use environment variables for all secrets

@@ -3,11 +3,42 @@
 import { signIn } from 'next-auth/react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Icons } from '@/components/icons';
+import { GitHub, Google } from '../../../src/components/icons';
+
+import { useState } from 'react';
+
+import { useEffect } from 'react';
 
 export default function SignInPage() {
+  useEffect(() => {
+    console.log('SignInPage mounted');
+  }, []);
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get('callbackUrl') || '/';
+  const callbackUrl = searchParams.get('callbackUrl') || '/dashboard';
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleCredentialsSignIn(e: React.FormEvent) {
+    console.log('handleCredentialsSignIn called');
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    const res = await signIn('credentials', {
+      redirect: false,
+      email,
+      password,
+      callbackUrl,
+    });
+    console.log('signIn result:', res);
+    setLoading(false);
+    if (res?.error) {
+      setError(res.error === 'CredentialsSignin' ? 'Invalid email or password.' : res.error);
+    } else if (res?.url) {
+      window.location.href = res.url;
+    }
+  }
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
@@ -18,25 +49,41 @@ export default function SignInPage() {
             Sign in to your account to continue
           </p>
         </div>
-        <div className="grid gap-4">
+        <form className="space-y-4" onSubmit={handleCredentialsSignIn}>
+          <input
+            className="w-full rounded border px-3 py-2"
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            required
+          />
+          <input
+            className="w-full rounded border px-3 py-2"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            required
+          />
+          {error && <div className="text-red-500 text-sm">{error}</div>}
+          <Button className="w-full" type="submit" disabled={loading}>{loading ? 'Signing in...' : 'Sign in'}</Button>
+        </form>
+        <div className="grid gap-4 pt-4">
           <Button
             variant="outline"
             type="button"
-            onClick={() =>
-              signIn('github', { callbackUrl })
-            }
+            onClick={() => signIn('github', { callbackUrl })}
           >
-            <Icons.gitHub className="mr-2 h-4 w-4" />
+            <GitHub className="mr-2 h-4 w-4" />
             Sign in with GitHub
           </Button>
           <Button
             variant="outline"
             type="button"
-            onClick={() =>
-              signIn('google', { callbackUrl })
-            }
+            onClick={() => signIn('google', { callbackUrl })}
           >
-            <Icons.google className="mr-2 h-4 w-4" />
+            <Google className="mr-2 h-4 w-4" />
             Sign in with Google
           </Button>
         </div>
